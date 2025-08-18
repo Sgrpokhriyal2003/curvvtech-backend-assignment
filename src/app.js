@@ -1,6 +1,7 @@
 import express from 'express'
 import morgan from 'morgan'
 import cors from 'cors'
+import authRoute from './routes/user.routes.js'
 
 
 const app = express()
@@ -16,6 +17,8 @@ app.get("/health", (req, res) => {
         ok: true
     })
 })
+
+app.use("/auth", authRoute)
 
 
 export default app
