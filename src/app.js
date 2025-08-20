@@ -2,6 +2,7 @@ import express from 'express'
 import morgan from 'morgan'
 import cors from 'cors'
 import authRoute from './routes/user.routes.js'
+import deviceRoute from './routes/device.routes.js'
 import buildRateLimiter from './middlewares/ratelimit.middleware.js'
 
 
@@ -24,6 +25,7 @@ app.use(buildRateLimiter())
 
 //routes
 app.use("/auth", authRoute)
+app.use("/devices", deviceRoute)
 
 
 export default app
