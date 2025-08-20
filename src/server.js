@@ -3,6 +3,7 @@ dotenv.config()
 import app from './app.js'
 import connectDB from './config/db.js'
 
+
 const PORT = process.env.PORT
 
 connectDB()
@@ -14,4 +15,5 @@ connectDB()
 .catch((error) => {
     console.log(error.message)
 })
+import './jobs/deviceReset.js'
 

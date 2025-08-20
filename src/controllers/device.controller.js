@@ -141,7 +141,7 @@ export const updateHeartBeat = async(req, res) => {
         const device = await Device.findOneAndUpdate({
             _id: id,
             owner_id: req.user.id},
-            {status: status, last_active_at: new Date()},
+            {status: status || "active" , last_active_at: new Date()},
             {new: true}
         )
         if(!device){
